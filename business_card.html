@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한바오로 - AI 교육 전문가</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #4f46e5;
+            --accent-color: #8b5cf6;
+            --gold-accent: #f59e0b;
+            --bg-gradient-start: #0f0f23;
+            --bg-gradient-end: #1a1a3e;
+            --card-bg: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-light: #64748b;
+            --border-color: #e1e7ef;
+            --hover-color: #f1f5f9;
+            --shadow-light: 0 2px 8px rgba(99, 102, 241, 0.1);
+            --shadow-medium: 0 8px 25px rgba(99, 102, 241, 0.15);
+            --shadow-strong: 0 20px 40px rgba(99, 102, 241, 0.2);
+            --glow-effect: 0 0 30px rgba(139, 92, 246, 0.3);
+            --border-radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: radial-gradient(circle at 20% 80%, #6366f1 0%, transparent 50%), radial-gradient(circle at 80% 20%, #8b5cf6 0%, transparent 50%), linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .business-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-strong), var(--glow-effect);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            z-index: 1;
+            backdrop-filter: blur(20px);
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .business-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(99, 102, 241, 0.1), transparent, rgba(139, 92, 246, 0.1), transparent);
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .business-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-strong), var(--glow-effect), 0 25px 50px rgba(99, 102, 241, 0.25);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .profile-avatar::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--gold-accent), var(--primary-color));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 8s linear infinite;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-avatar:hover img {
+            transform: scale(1.05);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .name::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            border-radius: 2px;
+        }
+
+        .title {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .title::before {
+            content: '✨';
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .title::after {
+            content: '✨';
+            margin-left: 8px;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            background: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.8) 100%);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .contact-item:hover {
+            transform: translateX(8px) translateY(-2px);
+            box-shadow: var(--shadow-medium), var(--glow-effect);
+            border-color: var(--accent-color);
+        }
+
+        .contact-item:hover::before {
+            opacity: 0.05;
+        }
+
+        .contact-icon {
+            width: 52px;
+            height: 52px;
+            margin-right: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            border-radius: 14px;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .contact-icon::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--gold-accent));
+            border-radius: 16px;
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .contact-item:hover .contact-icon::before {
+            opacity: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.1; }
+        }
+
+        .contact-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .contact-item:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .copy-feedback {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus Indicators for Accessibility */
+        .contact-item:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .copy-btn:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 18px;
+            }
+
+            .business-card {
+                padding: 28px;
+            }
+
+            .name {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            .business-card {
+                padding: 24px;
+                max-width: 100%;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .contact-item {
+                padding: 14px;
+                min-height: 48px; /* Enhanced touch target */
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+            }
+
+            .contact-value {
+                font-size: 14px;
+            }
+
+            .copy-btn {
+                min-width: 44px;
+                min-height: 44px; /* Improved touch target */
+            }
+        }
+
+        @media (max-width: 360px) {
+            .business-card {
+                padding: 20px;
+            }
+
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .name {
+                font-size: 22px;
+            }
+
+            .contact-value {
+                font-size: 13px;
+            }
+
+            .contact-item {
+                min-height: 50px; /* Larger touch target for very small screens */
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .business-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .contact-item:nth-child(1) {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .contact-item:nth-child(2) {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .contact-item:nth-child(3) {
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .business-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            .copy-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="business-card" role="main" aria-label="한바오로 AI 교육 전문가 명함">
+        <div class="profile-section">
+            <div class="profile-avatar" aria-hidden="true">
+                <img src="my-project/profile.png.png" alt="한바오로 프로필 사진">
+            </div>
+            <h1 class="name">한바오로</h1>
+            <p class="title">AI 교육 전문가</p>
+        </div>
+
+        <div class="contact-info" role="list" aria-label="연락처 정보">
+            <div class="contact-item" role="listitem" tabindex="0" aria-label="AI 교육 전문 분야" data-copy="AI 교육 전문가">
+                <div class="contact-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 4v6m-5-9h10m-5-4h0"/>
+                    </svg>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-label">전문 분야</div>
+                    <div class="contact-value">AI 교육 전문가</div>
+                </div>
+                <button class="copy-btn" aria-label="AI 교육 전문가 복사" title="복사">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <a href="mailto:dearname27@naver.com" class="contact-item" role="listitem" aria-label="이메일 dearname27@naver.com" data-copy="dearname27@naver.com">
+                <div class="contact-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-label">이메일</div>
+                    <div class="contact-value">dearname27@naver.com</div>
+                </div>
+                <button class="copy-btn" aria-label="이메일 주소 복사" title="복사">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/>
+                    </svg>
+                </button>
+            </a>
+
+            <a href="https://www.youtube.com/@%ED%95%84%EB%A1%9C%EC%86%8C%ED%94%BC" class="contact-item" role="listitem" aria-label="유튜브 채널 필로소피 AI 교육" data-copy="필로소피 AI 교육" target="_blank">
+                <div class="contact-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M23.498 6.186a2.999 2.999 0 0 0-2.111-2.125C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.387.516A2.999 2.999 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.999 2.999 0 0 0 2.111 2.125C4.495 20.455 12 20.455 12 20.455s7.505 0 9.387-.516a2.999 2.999 0 0 0 2.111-2.125C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.75 15.568V8.432L15.5 12l-5.75 3.568z"/>
+                    </svg>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-label">유튜브 채널</div>
+                    <div class="contact-value">필로소피 AI 교육</div>
+                </div>
+                <button class="copy-btn" aria-label="유튜브 채널명 복사" title="복사">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/>
+                    </svg>
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <div class="copy-feedback" id="copyFeedback" role="alert" aria-live="polite">
+        클립보드에 복사되었습니다!
+    </div>
+
+    <script>
+        // Copy to clipboard functionality
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyFeedback();
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopyToClipboard(text);
+                });
+            } else {
+                fallbackCopyToClipboard(text);
+            }
+        }
+
+        function fallbackCopyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Fallback copy failed: ', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        function showCopyFeedback() {
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 2000);
+        }
+
+        // Add event listeners for copy buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const contactItem = this.closest('.contact-item');
+                    const textToCopy = contactItem.getAttribute('data-copy');
+                    copyToClipboard(textToCopy);
+                });
+            });
+
+            // Add keyboard navigation for contact items
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach(item => {
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        
+                        // If it's a link, follow the link
+                        if (item.tagName === 'A') {
+                            window.location.href = item.href;
+                        } else {
+                            // Otherwise copy the text
+                            const textToCopy = item.getAttribute('data-copy');
+                            copyToClipboard(textToCopy);
+                        }
+                    }
+                });
+            });
+
+            // Enhanced hover effects with mouse tracking
+            contactItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        // Add smooth scrolling and focus management
+        window.addEventListener('load', function() {
+            // Ensure the page is focused on load for screen readers
+            document.querySelector('.business-card').focus();
+        });
+
+        // Handle print styles
+        window.addEventListener('beforeprint', function() {
+            document.body.classList.add('printing');
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('printing');
+        });
+    </script>
+</body>
+</html>
